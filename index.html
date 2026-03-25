@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quase Surtei</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #000000;
+      --card: rgba(10, 10, 10, 0.84);
+      --white: #ffffff;
+      --soft: rgba(255,255,255,0.72);
+      --blue: #4cc9ff;
+      --blue-2: #1597ff;
+      --red: #ff3b30;
+      --red-2: #c1121f;
+      --border: rgba(255,255,255,0.08);
+      --shadow-blue: 0 0 30px rgba(76, 201, 255, 0.18);
+      --shadow-red: 0 0 30px rgba(255, 59, 48, 0.18);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(76, 201, 255, 0.13), transparent 26%),
+        radial-gradient(circle at 82% 22%, rgba(255, 59, 48, 0.16), transparent 26%),
+        linear-gradient(180deg, #010101 0%, #060606 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 49.7%, rgba(255,255,255,0.06) 50%, transparent 50.3%);
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 470px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 22px 18px 20px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, rgba(76, 201, 255, 0.08) 0%, transparent 34%, transparent 66%, rgba(255, 59, 48, 0.10) 100%);
+      pointer-events: none;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .image-wrap {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 18px;
+      background: #020202;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    .title {
+      font-family: 'Anton', sans-serif;
+      font-size: 3rem;
+      line-height: 0.95;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--blue) 0%, #ffffff 50%, var(--red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--soft);
+      line-height: 1.5;
+      max-width: 340px;
+      margin: 0 auto 10px;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.03);
+      color: #f0f0f0;
+      margin-top: 10px;
+    }
+
+    .section-label {
+      margin: 18px 0 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: rgba(255,255,255,0.48);
+      text-align: center;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .social-btn {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+      color: white;
+      text-decoration: none;
+      min-height: 90px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: 0.28s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 12px 8px;
+    }
+
+    .social-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .social-btn.blue:hover {
+      border-color: rgba(76, 201, 255, 0.45);
+      box-shadow: var(--shadow-blue);
+    }
+
+    .social-btn.red:hover {
+      border-color: rgba(255, 59, 48, 0.45);
+      box-shadow: var(--shadow-red);
+    }
+
+    .icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+    }
+
+    .social-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    .question-box {
+      margin: 8px 0 18px;
+      padding: 14px 14px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(76, 201, 255, 0.08), rgba(255, 59, 48, 0.08));
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #f4f4f4;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .link-btn {
+      position: relative;
+      border: none;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 20px;
+      padding: 17px 18px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      overflow: hidden;
+      transition: 0.28s ease;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 60px;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+    }
+
+    .link-btn.blue {
+      background: linear-gradient(90deg, var(--blue), var(--blue-2));
+      box-shadow: 0 10px 30px rgba(21, 151, 255, 0.18);
+    }
+
+    .link-btn.red {
+      background: linear-gradient(90deg, var(--red), var(--red-2));
+      box-shadow: 0 10px 30px rgba(255, 59, 48, 0.2);
+    }
+
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 90%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.26), transparent);
+      transform: skewX(-18deg);
+    }
+
+    .link-btn:hover::before {
+      animation: shine 0.7s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      filter: brightness(1.06);
+    }
+
+    .fun-line {
+      margin: 18px 0 6px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.56);
+    }
+
+    .footer {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer p {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(8,8,8,0.98), rgba(18,18,18,0.98));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      padding: 22px 18px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(76, 201, 255, 0.07), transparent 40%, transparent 60%, rgba(255, 59, 48, 0.08));
+      pointer-events: none;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--blue), #fff, var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal-text {
+      color: rgba(255,255,255,0.76);
+      line-height: 1.55;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-input {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      outline: none;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      border: none;
+      border-radius: 15px;
+      min-height: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s ease;
+      color: white;
+    }
+
+    .modal-btn.secondary {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .modal-btn.primary {
+      background: linear-gradient(90deg, var(--blue), var(--red));
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    @keyframes shine {
+      100% {
+        left: 160%;
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); }
+      50% { filter: drop-shadow(0 0 12px rgba(255,255,255,0.08)); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .title {
+        font-size: 2.5rem;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .social-btn {
+        min-height: 84px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+      }
+
+      .icon-wrap {
+        width: 40px;
+        height: 40px;
+      }
+
+      .social-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .modal-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <div class="hero">
+        <div class="image-wrap">
+          <img src="logo.png" alt="Quase Surtei" />
+        </div>
+
+        <h1 class="title">Quase Surtei</h1>
+        <p class="subtitle">Vivendo com a mente, não contra ela. Humor, caos, autocontrole e um pouco de sanidade parcelada.</p>
+        <div class="mini-badge">🧠 Entre a paz e o colapso, clica com consciência.</div>
+      </div>
+
+      <div class="section-label">redes sociais</div>
+
+      <div class="social-grid">
+        <button class="social-btn blue social-trigger" data-link="https://www.instagram.com/quasesurtei_/" data-question="Antes de ir pro Instagram: hoje você está mais tranquilo ou mais perto de explodir?">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.85 1.95a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8Z"/></svg>
+          </span>
+          <span>Instagram</span>
+        </button>
+
+        <button class="social-btn red social-trigger" data-link="https://www.tiktok.com/@quasesurtei" data-question="Antes de ir pro TikTok: você quer rir, distrair a mente ou fingir que está tudo sob controle?">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14.9 2c.54 2.27 1.9 3.82 4.1 4.1v2.94a7.1 7.1 0 0 1-4.06-1.3l-.03 6.23a6.47 6.47 0 1 1-5.6-6.42v3.02a3.45 3.45 0 1 0 2.59 3.34V2h3Z"/></svg>
+          </span>
+          <span>TikTok</span>
+        </button>
+
+        <button class="social-btn blue social-trigger" data-link="https://www.youtube.com/@quasesurteii" data-question="Antes de ir pro YouTube: você quer entender sua mente ou só sobreviver ao dia com estilo?">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.98 2.98 0 0 0-2.1-2.1C17.63 4.6 12 4.6 12 4.6s-5.63 0-7.48.49a2.98 2.98 0 0 0-2.1 2.1C1.93 9.04 1.93 12 1.93 12s0 2.96.49 4.81a2.98 2.98 0 0 0 2.1 2.1c1.85.49 7.48.49 7.48.49s5.63 0 7.48-.49a2.98 2.98 0 0 0 2.1-2.1c.49-1.85.49-4.81.49-4.81s0-2.96-.49-4.81ZM10.2 15.35V8.65L15.8 12l-5.6 3.35Z"/></svg>
+          </span>
+          <span>YouTube</span>
+        </button>
+      </div>
+
+      <div class="question-box">
+        <strong>Pergunta do dia:</strong> você já se estressou hoje ou ainda está só aquecendo?
+      </div>
+
+      <div class="links">
+        <button class="link-btn red social-trigger" data-link="https://apv-empresas.github.io/autoajudaquasesurtei/" data-question="O que você quer agora: entender sua mente ou só evitar surtar por mais 24 horas?">
+          🧠👉 Entrar e entender minha mente
+        </button>
+      </div>
+
+      <div class="fun-line">
+        Nem todo clique é terapia. Mas esse aqui pode ajudar. Eu não sou guru.
+      </div>
+
+      <div class="footer">
+        <div class="footer-logo">QUASE SURTEI</div>
+        <p>
+          © 2026 • Todos os direitos reservados<br>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">✕</button>
+      <h2 class="modal-title">Antes de entrar…</h2>
+      <p class="modal-text" id="modalQuestion">
+        Pergunta carregando...
+      </p>
+
+      <input
+        type="text"
+        class="modal-input"
+        id="modalInput"
+        placeholder="Responde aqui... prometo não julgar seu surto"
+      />
+
+      <div class="modal-actions">
+        <button class="modal-btn secondary" id="cancelBtn">Cancelar</button>
+        <button class="modal-btn primary" id="continueBtn">Responder e entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const triggers = document.querySelectorAll('.social-trigger');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalQuestion = document.getElementById('modalQuestion');
+    const modalInput = document.getElementById('modalInput');
+    const continueBtn = document.getElementById('continueBtn');
+    const closeModal = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelBtn');
+
+    let currentLink = '#';
+
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        currentLink = trigger.getAttribute('data-link');
+        const question = trigger.getAttribute('data-question') || 'Antes de continuar, responde rapidinho.';
+        modalQuestion.textContent = question;
+        modalInput.value = '';
+        modalOverlay.classList.add('active');
+        setTimeout(() => modalInput.focus(), 150);
+      });
+    });
+
+    function closeModalBox() {
+      modalOverlay.classList.remove('active');
+    }
+
+    closeModal.addEventListener('click', closeModalBox);
+    cancelBtn.addEventListener('click', closeModalBox);
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        closeModalBox();
+      }
+    });
+
+    continueBtn.addEventListener('click', () => {
+      const resposta = modalInput.value.trim();
+
+      if (!resposta) {
+        alert('Responde alguma coisa antes. Nem que seja "quase surtei".');
+        modalInput.focus();
+        return;
+      }
+
+      window.open(currentLink, '_blank');
+      closeModalBox();
+    });
+
+    modalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        continueBtn.click();
+      }
+    });
+  </script>
+
+</body>
+</html>
